@@ -1,0 +1,553 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Section -->
+<section id="top" class="hero-section py-5 bg-white border-bottom">
+    <div class="container py-lg-3">
+        <div class="row align-items-center gy-4">
+            <div class="col-lg-7">
+                <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2 mb-3 fw-semibold">
+                    <i class="bi bi-phone me-1"></i> Specialized for Mobile Phones &amp; Tech in Pakistan
+                </span>
+                <h1 class="display-5 fw-800 text-dark mb-3 lh-sm">
+                    Upload a Phone or Tech Photo. <span class="text-primary">Find the Lowest Total Price.</span>
+                </h1>
+                <p class="lead text-secondary mb-4">
+                    Best Price Predictor identifies all mobile phones (Samsung, iPhone, Xiaomi, Infinix, Tecno, itel &amp; more)
+                    and tech accessories (laptops, earbuds, chargers, smartwatches, gaming gear) and compares exact total cost
+                    across Pakistan's top 5 online tech stores.
+                </p>
+                <div class="d-flex flex-wrap gap-3 mb-4">
+                    <a href="#compare-workbench" class="btn btn-primary btn-lg px-4 shadow-sm">
+                        <i class="bi bi-cloud-arrow-up me-2"></i>Upload &amp; Compare Now
+                    </a>
+                    <a href="#how-it-works" class="btn btn-outline-primary btn-lg px-4">
+                        <i class="bi bi-diagram-3 me-2"></i>Architecture Overview
+                    </a>
+                </div>
+                <div class="row g-3 pt-2">
+                    <div class="col-sm-4">
+                        <div class="mini-stat p-3 rounded-3 bg-light-blue border border-primary-subtle">
+                            <div class="fw-bold text-primary fs-5">{{ stores|length }} Platforms</div>
+                            <div class="small text-secondary">Modular Store Adapters</div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="mini-stat p-3 rounded-3 bg-light-blue border border-primary-subtle">
+                            <div class="fw-bold text-primary fs-5">Total Cost</div>
+                            <div class="small text-secondary">Price + Delivery Fee</div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="mini-stat p-3 rounded-3 bg-light-blue border border-primary-subtle">
+                            <div class="fw-bold text-primary fs-5">Gemini Vision</div>
+                            <div class="small text-secondary">Auto Specs Detection</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="hero-preview-card card border-0 shadow-lg rounded-4 overflow-hidden">
+                    <div class="card-header bg-primary text-white py-3 px-4 d-flex justify-content-between align-items-center">
+                        <span class="fw-semibold"><i class="bi bi-calculator me-2"></i>How Total Price Wins</span>
+                        <span class="badge bg-white text-primary">Example</span>
+                    </div>
+                    <div class="card-body p-4 bg-white">
+                        <div class="d-flex align-items-center gap-3 mb-3 pb-3 border-bottom">
+                            <img src="{{ url_for('static', filename='img/placeholder-product.svg') }}" alt="Sample product preview" class="rounded-3 border p-2 bg-light" width="68" height="68">
+                            <div>
+                                <div class="fw-bold text-dark">Smart Total Cost Ranking</div>
+                                <div class="small text-secondary">Cheapest item price isn't always cheapest after shipping!</div>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center p-3 rounded-3 bg-primary-subtle border border-primary mb-2">
+                            <div>
+                                <span class="badge bg-primary mb-1">Best Total Price</span>
+                                <div class="fw-semibold text-dark">Store A (Free Delivery)</div>
+                            </div>
+                            <div class="text-end">
+                                <div class="fw-bold text-primary fs-5">Rs. 9,499</div>
+                                <div class="small text-secondary">Rs. 9,499 + Rs. 0</div>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center p-3 rounded-3 bg-light border">
+                            <div>
+                                <div class="fw-semibold text-dark">Store B (+ Rs. 450 Delivery)</div>
+                            </div>
+                            <div class="text-end">
+                                <div class="fw-bold text-secondary">Rs. 9,850</div>
+                                <div class="small text-secondary">Rs. 9,400 + Rs. 450</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Transparency Banner -->
+<section class="py-3 bg-primary-subtle border-bottom border-primary-subtle">
+    <div class="container">
+        <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2 small">
+            <div class="d-flex align-items-center gap-2 text-primary-emphasis">
+                <i class="bi bi-info-circle-fill text-primary fs-5"></i>
+                <span>
+                    <strong>Environment Status:</strong>
+                    {% if status.mode == 'demo' %}
+                        Running in <strong>Demo Mode</strong>. Store prices and delivery fees are clearly labelled simulated demo records until authorized live store APIs are configured.
+                    {% else %}
+                        Live Store API Mode enabled.
+                    {% endif %}
+                    {% if not status.gemini_configured %}
+                        (Gemini API key not set — demo product recognition active.)
+                    {% endif %}
+                </span>
+            </div>
+            <span class="badge bg-white text-primary border border-primary-subtle align-self-start align-self-md-center">
+                Max Upload: {{ max_upload_mb }} MB (JPG, PNG, WEBP)
+            </span>
+        </div>
+    </div>
+</section>
+
+<!-- Main Upload & Comparison Workbench -->
+<section id="compare-workbench" class="py-5">
+    <div class="container">
+        <div class="row g-4">
+            <!-- Left Column: Upload & Demo Presets -->
+            <div class="col-lg-5">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                    <div class="card-body p-4">
+                        <h2 class="h4 fw-bold text-dark mb-1">
+                            <i class="bi bi-camera text-primary me-2"></i>Product Image Search
+                        </h2>
+                        <p class="text-secondary small mb-3">
+                            Upload a clear product photo (JPG, JPEG, PNG, or WEBP) or try a demo preset below.
+                        </p>
+
+                        <form id="compareForm" novalidate>
+                            <input type="hidden" id="demoProductId" name="demo_product_id" value="">
+
+                            <!-- Dropzone -->
+                            <div id="dropZone" class="upload-dropzone rounded-4 p-4 text-center mb-3" tabindex="0" role="button" aria-label="Upload product image">
+                                <input type="file" id="imageInput" name="image" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" class="d-none">
+                                <div id="dropZoneEmpty">
+                                    <div class="upload-icon-circle mx-auto mb-3">
+                                        <i class="bi bi-cloud-arrow-up-fill fs-2 text-primary"></i>
+                                    </div>
+                                    <h3 class="h6 fw-bold text-dark mb-1">Drag &amp; drop product image here</h3>
+                                    <p class="small text-secondary mb-3">or click to browse from your device</p>
+                                    <span class="btn btn-sm btn-outline-primary px-3">Choose Image</span>
+                                    <div class="mt-2 small text-muted">Allowed: JPG, JPEG, PNG, WEBP (up to {{ max_upload_mb }} MB)</div>
+                                </div>
+
+                                <div id="imagePreviewBox" class="d-none">
+                                    <img id="imagePreview" src="" alt="Selected product preview" class="img-fluid rounded-3 border mb-2 preview-thumb">
+                                    <div class="d-flex align-items-center justify-content-between bg-light rounded-3 px-3 py-2 small">
+                                        <span id="fileNameLabel" class="text-truncate fw-medium text-dark me-2"></span>
+                                        <button type="button" id="clearImageBtn" class="btn btn-sm btn-outline-danger py-0 px-2">
+                                            <i class="bi bi-x-lg"></i> Remove
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Mandatory Product Name -->
+                            <div class="mb-3">
+                                <label for="hintInput" class="form-label small fw-semibold text-dark mb-1">
+                                    Product Name <span class="text-danger">*</span>
+                                    <span class="fw-normal text-secondary">(required for exact model &amp; best price accuracy)</span>
+                                </label>
+                                <input type="text" class="form-control" id="hintInput" name="hint" required
+                                       placeholder="e.g. Samsung Galaxy A55 8GB/256GB, itel A70, AirPods Pro 2">
+                                <div class="form-text small">Include brand, model, and storage/wattage if known.</div>
+                            </div>
+
+                            <!-- Error Alert -->
+                            <div id="formErrorAlert" class="alert alert-danger d-none py-2 small" role="alert"></div>
+
+                            <!-- Search Button -->
+                            <button type="submit" id="searchBtn" class="btn btn-primary btn-lg w-100 fw-semibold shadow-sm">
+                                <span id="searchBtnText"><i class="bi bi-search me-2"></i>Identify &amp; Compare Prices</span>
+                                <span id="searchBtnSpinner" class="d-none">
+                                    <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                                    Analyzing &amp; Comparing...
+                                </span>
+                            </button>
+                        </form>
+
+                        <!-- Quick Demo Sample Presets -->
+                        <hr class="my-4">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="small fw-bold text-uppercase text-secondary">Quick Demo Samples</span>
+                                <span class="badge bg-primary-subtle text-primary">1-Click Test</span>
+                            </div>
+                            <div class="d-flex flex-wrap gap-2" id="demoSamplesContainer">
+                                {% for item in demo_products %}
+                                <button type="button"
+                                        class="btn btn-sm btn-outline-primary rounded-pill demo-sample-btn"
+                                        data-demo-id="{{ item.id }}"
+                                        data-demo-name="{{ item.product_name }}">
+                                    {{ item.brand }} {{ item.model if item.brand not in item.product_name else item.product_name.split('(')[0].strip() }}
+                                </button>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Results & Loading Animation -->
+            <div class="col-lg-7">
+                <!-- Initial Empty State -->
+                <div id="emptyResultsState" class="card border-0 shadow-sm rounded-4 h-100">
+                    <div class="card-body p-4 p-lg-5 d-flex flex-column justify-content-center align-items-center text-center">
+                        <div class="empty-state-icon mb-3">
+                            <i class="bi bi-bag-check text-primary fs-1"></i>
+                        </div>
+                        <h3 class="h4 fw-bold text-dark mb-2">Ready to Compare Pakistani Store Prices</h3>
+                        <p class="text-secondary mb-4 max-w-md">
+                            Upload a product image on the left or click any <strong>Quick Demo Sample</strong> to see AI product identification, delivery cost breakdown, and the best total price highlight.
+                        </p>
+                        <div class="row g-2 w-100 text-start">
+                            <div class="col-sm-6">
+                                <div class="p-3 rounded-3 bg-light border small">
+                                    <i class="bi bi-check-circle-fill text-primary me-2"></i>Validates image format &amp; size securely
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="p-3 rounded-3 bg-light border small">
+                                    <i class="bi bi-check-circle-fill text-primary me-2"></i>Calculates Product + Delivery Total
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Loading Animation State -->
+                <div id="loadingState" class="card border-0 shadow-sm rounded-4 d-none">
+                    <div class="card-body p-4 p-lg-5">
+                        <div class="d-flex align-items-center gap-3 mb-4">
+                            <div class="spinner-border text-primary" role="status" aria-hidden="true"></div>
+                            <div>
+                                <h3 class="h5 fw-bold text-dark mb-0">Analyzing Product &amp; Fetching Store Offers</h3>
+                                <p class="small text-secondary mb-0">Please wait while we run our multi-stage pipeline...</p>
+                            </div>
+                        </div>
+                        <ul class="list-group list-group-flush mb-4" id="loadingSteps">
+                            <li class="list-group-item px-0 d-flex align-items-center gap-2 text-primary fw-medium" data-step="1">
+                                <i class="bi bi-hourglass-split"></i> Validating image format &amp; security headers
+                            </li>
+                            <li class="list-group-item px-0 d-flex align-items-center gap-2 text-secondary" data-step="2">
+                                <i class="bi bi-circle"></i> Identifying product name, brand, model &amp; specs
+                            </li>
+                            <li class="list-group-item px-0 d-flex align-items-center gap-2 text-secondary" data-step="3">
+                                <i class="bi bi-circle"></i> Querying Pakistani platform adapters
+                            </li>
+                            <li class="list-group-item px-0 d-flex align-items-center gap-2 text-secondary" data-step="4">
+                                <i class="bi bi-circle"></i> Ranking offers by lowest total landed price
+                            </li>
+                        </ul>
+                        <div class="row g-3">
+                            <div class="col-md-6"><div class="skeleton-box rounded-3"></div></div>
+                            <div class="col-md-6"><div class="skeleton-box rounded-3"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results State -->
+                <div id="resultsContainer" class="d-none">
+                    <!-- Identified Product Card -->
+                    <div class="card border-0 shadow-sm rounded-4 mb-4">
+                        <div class="card-body p-4">
+                            <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+                                <div>
+                                    <span id="recognitionBadge" class="badge rounded-pill mb-2"></span>
+                                    <h3 id="resultProductName" class="h4 fw-bold text-dark mb-1"></h3>
+                                    <div class="text-secondary small" id="resultConfidenceNote"></div>
+                                </div>
+                                <span id="resultCategoryBadge" class="badge bg-primary-subtle text-primary fs-6 px-3 py-2"></span>
+                            </div>
+
+                            <div class="row g-2 mb-3">
+                                <div class="col-6 col-sm-3">
+                                    <div class="p-2 px-3 rounded-3 bg-light border">
+                                        <div class="small text-secondary">Brand</div>
+                                        <div id="resultBrand" class="fw-bold text-dark"></div>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-sm-3">
+                                    <div class="p-2 px-3 rounded-3 bg-light border">
+                                        <div class="small text-secondary">Model</div>
+                                        <div id="resultModel" class="fw-bold text-dark"></div>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-sm-3">
+                                    <div class="p-2 px-3 rounded-3 bg-light border">
+                                        <div class="small text-secondary">Variant</div>
+                                        <div id="resultVariant" class="fw-bold text-dark"></div>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-sm-3">
+                                    <div class="p-2 px-3 rounded-3 bg-light border">
+                                        <div class="small text-secondary">Stores Checked</div>
+                                        <div id="resultStoresChecked" class="fw-bold text-primary"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="small fw-bold text-uppercase text-secondary mb-2">Key Specifications</div>
+                                <div id="resultSpecs" class="row g-2"></div>
+                            </div>
+
+                            <!-- Live Store Search & Save Real Price Bar -->
+                            <div class="mt-3 pt-3 border-top">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                                    <span class="small fw-bold text-uppercase text-secondary">
+                                        <i class="bi bi-search text-primary me-1"></i>Verify Real Prices Directly on Stores
+                                    </span>
+                                    <a id="saveProductBtn" href="{{ url_for('main.manage_prices') }}" class="btn btn-sm btn-primary">
+                                        <i class="bi bi-plus-circle me-1"></i>Save Real Price for This Product
+                                    </a>
+                                </div>
+                                <div id="storeSearchLinksBox" class="d-flex flex-wrap gap-2"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Demo Data Notice Banner -->
+                    <div id="demoNoticeBanner" class="alert alert-info border-primary-subtle bg-primary-subtle text-primary-emphasis rounded-4 d-none mb-4">
+                        <i class="bi bi-exclamation-circle-fill me-2"></i>
+                        <span id="demoNoticeText"></span>
+                    </div>
+
+                    <!-- Best Price Highlight Banner -->
+                    <div id="bestPriceBanner" class="best-price-banner rounded-4 p-4 mb-4 text-white shadow-sm d-none">
+                        <div class="row align-items-center gy-3">
+                            <div class="col-md-7">
+                                <span class="badge bg-white text-primary fw-bold mb-2">
+                                    <i class="bi bi-trophy-fill me-1"></i> Best Total Price Recommendation
+                                </span>
+                                <h4 id="bestStoreTitle" class="fw-bold mb-1"></h4>
+                                <p id="bestSavingsText" class="mb-0 small opacity-90"></p>
+                            </div>
+                            <div class="col-md-5 text-md-end">
+                                <div class="small opacity-75">Lowest Total Cost (incl. delivery)</div>
+                                <div id="bestTotalPrice" class="display-6 fw-bold mb-2"></div>
+                                <a id="bestStoreLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-light text-primary fw-semibold btn-sm px-3">
+                                    View on Store <i class="bi bi-box-arrow-up-right ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Store Comparison Toolbar (View Toggle + Filter + Sort) -->
+                    <div class="card border-0 shadow-sm rounded-4 mb-3">
+                        <div class="card-body py-3 px-3">
+                            <div class="row g-2 align-items-center">
+                                <div class="col-md-5">
+                                    <h4 class="h6 fw-bold text-dark mb-0">Platform Price Comparison</h4>
+                                    <span id="offersCountLabel" class="small text-secondary">Showing 0 stores</span>
+                                </div>
+                                <div class="col-md-7">
+                                    <div class="d-flex flex-wrap justify-content-md-end align-items-center gap-2">
+                                        <div class="form-check form-switch mb-0 me-1">
+                                            <input class="form-check-input" type="checkbox" role="switch" id="freeDeliveryFilter">
+                                            <label class="form-check-label small fw-medium text-secondary" for="freeDeliveryFilter">Free Delivery</label>
+                                        </div>
+                                        <select id="offerSortSelect" class="form-select form-select-sm w-auto" aria-label="Sort store offers">
+                                            <option value="total_asc">Sort: Lowest Total</option>
+                                            <option value="price_asc">Sort: Lowest Item Price</option>
+                                            <option value="delivery_asc">Sort: Lowest Delivery</option>
+                                            <option value="store_asc">Sort: Store A–Z</option>
+                                        </select>
+                                        <div class="btn-group btn-group-sm" role="group" aria-label="Comparison view toggle">
+                                            <button type="button" id="cardsViewBtn" class="btn btn-primary active" title="Cards view">
+                                                <i class="bi bi-grid-fill"></i>
+                                            </button>
+                                            <button type="button" id="tableViewBtn" class="btn btn-outline-primary" title="Table view">
+                                                <i class="bi bi-table"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cards View -->
+                    <div id="offersGrid" class="row g-3"></div>
+
+                    <!-- Table View -->
+                    <div id="offersTableWrapper" class="card border-0 shadow-sm rounded-4 overflow-hidden d-none">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0 comparison-table">
+                                <thead class="table-primary-subtle">
+                                    <tr>
+                                        <th>Store</th>
+                                        <th>Product Listing</th>
+                                        <th class="text-end">Item Price</th>
+                                        <th class="text-end">Delivery</th>
+                                        <th class="text-end">Total Cost</th>
+                                        <th class="text-center">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="offersTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="adapterErrorsBox" class="mt-3 d-none"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Price History & Analytics -->
+<section id="price-history" class="py-5">
+    <div class="container">
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+            <div class="card-body p-4 p-lg-5">
+                <div class="row g-3 align-items-center mb-4">
+                    <div class="col-lg-7">
+                        <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                            <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1">
+                                <i class="bi bi-graph-up-arrow me-1"></i> Price Analytics
+                            </span>
+                            <span id="historySourceBadge" class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle">
+                                DEMO HISTORY
+                            </span>
+                        </div>
+                        <h2 class="h3 fw-bold text-dark mb-1">30-Day Price History Trend</h2>
+                        <p id="historyStatusMessage" class="small text-secondary mb-0">
+                            Track how total landed prices move across Pakistani online stores over time.
+                        </p>
+                    </div>
+                    <div class="col-lg-5 text-lg-end">
+                        <label for="historyProductSelect" class="form-label small fw-semibold text-secondary mb-1">
+                            Select Product to Inspect
+                        </label>
+                        <select id="historyProductSelect" class="form-select">
+                            {% for item in demo_products %}
+                            <option value="{{ item.id }}">{{ item.product_name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Trend Chart -->
+                <div class="chart-wrapper p-3 rounded-4 bg-light-blue border border-primary-subtle mb-4">
+                    <canvas id="priceHistoryChart" height="110" aria-label="30-day price history chart"></canvas>
+                    <div id="chartFallbackNotice" class="text-center small text-secondary py-4 d-none">
+                        Interactive chart could not load (Chart.js unavailable offline). View the full history table below.
+                    </div>
+                </div>
+
+                <!-- Recent History Table -->
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h3 class="h6 fw-bold text-dark mb-0">Recent Price Snapshots</h3>
+                    <span class="small text-secondary">Sorted by newest first</span>
+                </div>
+                <div class="table-responsive rounded-3 border">
+                    <table class="table table-sm table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Date</th>
+                                <th>Store</th>
+                                <th class="text-end">Item Price</th>
+                                <th class="text-end">Delivery</th>
+                                <th class="text-end">Total Cost</th>
+                                <th class="text-center">Source</th>
+                            </tr>
+                        </thead>
+                        <tbody id="priceHistoryTableBody">
+                            <tr>
+                                <td colspan="6" class="text-center text-secondary py-3 small">Loading price history...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section id="how-it-works" class="py-5 bg-white border-top border-bottom">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2 mb-2">Architecture</span>
+            <h2 class="fw-bold text-dark">How Best Price Predictor Works</h2>
+            <p class="text-secondary mb-0">Modular Flask architecture built for accuracy, security, and future live API scaling.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="card h-100 border-0 bg-light-blue rounded-4 p-3">
+                    <div class="card-body">
+                        <div class="step-number mb-3">1</div>
+                        <h3 class="h5 fw-bold text-dark">Secure Upload</h3>
+                        <p class="small text-secondary mb-0">Validates JPG, JPEG, PNG, and WEBP extensions, size limits, and binary image headers via Pillow.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card h-100 border-0 bg-light-blue rounded-4 p-3">
+                    <div class="card-body">
+                        <div class="step-number mb-3">2</div>
+                        <h3 class="h5 fw-bold text-dark">AI Recognition</h3>
+                        <p class="small text-secondary mb-0">Google Gemini Vision service extracts product name, brand, model, category, and specifications.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card h-100 border-0 bg-light-blue rounded-4 p-3">
+                    <div class="card-body">
+                        <div class="step-number mb-3">3</div>
+                        <h3 class="h5 fw-bold text-dark">Store Adapters</h3>
+                        <p class="small text-secondary mb-0">Independent adapters query Pakistani stores (clearly labelled demo data until live partner APIs are enabled).</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card h-100 border-0 bg-light-blue rounded-4 p-3">
+                    <div class="card-body">
+                        <div class="step-number mb-3">4</div>
+                        <h3 class="h5 fw-bold text-dark">Best Total Price</h3>
+                        <p class="small text-secondary mb-0">Adds product price + delivery charges, highlights the lowest total cost, and logs history in Supabase.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Supported Platforms -->
+<section id="platforms" class="py-5">
+    <div class="container">
+        <div class="text-center mb-4">
+            <h2 class="fw-bold text-dark">Supported Pakistani Shopping Platforms</h2>
+            <p class="text-secondary">Each platform uses an isolated adapter module under <code>app/adapters/</code>.</p>
+        </div>
+        <div class="row g-3 justify-content-center">
+            {% for store in stores %}
+            <div class="col-6 col-md-4 col-lg-2">
+                <a href="{{ store.website }}" target="_blank" rel="noopener noreferrer" class="text-decoration-none">
+                    <div class="card border-0 shadow-sm rounded-4 text-center p-3 h-100 platform-card">
+                        <div class="platform-dot mx-auto mb-2" style="background-color: {{ store.badge_color }};">
+                            {{ store.name[0] }}
+                        </div>
+                        <div class="fw-bold text-dark small">{{ store.name }}</div>
+                        <div class="text-secondary" style="font-size: 0.75rem;">{{ store.region }}</div>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

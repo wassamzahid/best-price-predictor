@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+{% block title %}Manage Verified Prices | Best Price Predictor{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+            <div>
+                <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2 mb-2 fw-semibold">
+                    <i class="bi bi-database-check me-1"></i> Real SQLite Database
+                </span>
+                <h1 class="h2 fw-bold text-dark mb-1">Manage Verified Store Prices</h1>
+                <p class="text-secondary mb-0">
+                    Add real prices you check from Pakistani online stores. When you upload a matching product image on the homepage,
+                    <strong>Best Price Predictor</strong> automatically compares your verified database prices instead of demo data.
+                </p>
+            </div>
+            <a href="{{ url_for('main.index') }}#compare-workbench" class="btn btn-outline-primary">
+                <i class="bi bi-arrow-left me-1"></i> Back to Compare
+            </a>
+        </div>
+
+        <div class="row g-4">
+            <!-- Form -->
+            <div class="col-lg-5">
+                <div class="card border-0 shadow-sm rounded-4">
+                    <div class="card-body p-4">
+                        <h2 class="h5 fw-bold text-dark mb-3">
+                            <i class="bi bi-plus-circle text-primary me-2"></i>Add / Update Store Price
+                        </h2>
+
+                        <div id="manageAlert" class="alert d-none py-2 small" role="alert"></div>
+
+                        <form id="offerForm" novalidate>
+                            <div class="mb-3">
+                                <label for="productName" class="form-label small fw-semibold">Product Name *</label>
+                                <input type="text" class="form-control" id="productName" required placeholder="e.g. Samsung Galaxy A55 5G">
+                            </div>
+
+                            <div class="row g-2 mb-3">
+                                <div class="col-6">
+                                    <label for="brand" class="form-label small fw-semibold">Brand</label>
+                                    <input type="text" class="form-control" id="brand" placeholder="e.g. itel, Samsung, Unbranded / Generic">
+                                </div>
+                                <div class="col-6">
+                                    <label for="model" class="form-label small fw-semibold">Model</label>
+                                    <input type="text" class="form-control" id="model" placeholder="e.g. A665L or Generic">
+                                </div>
+                            </div>
+
+                            <div class="row g-2 mb-3">
+                                <div class="col-6">
+                                    <label for="category" class="form-label small fw-semibold">Category</label>
+                                    <input type="text" class="form-control" id="category" placeholder="e.g. Smartphones, Toys, Electronics">
+                                </div>
+                                <div class="col-6">
+                                    <label for="storeSlug" class="form-label small fw-semibold">Store *</label>
+                                    <select class="form-select" id="storeSlug" required>
+                                        {% for store in stores %}
+                                        <option value="{{ store.slug }}">{{ store.name }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="productTitle" class="form-label small fw-semibold">Store Listing Title</label>
+                                <input type="text" class="form-control" id="productTitle" placeholder="Leave blank to reuse Product Name">
+                            </div>
+
+                            <div class="row g-2 mb-3">
+                                <div class="col-6">
+                                    <label for="price" class="form-label small fw-semibold">Item Price (PKR) *</label>
+                                    <input type="number" min="0" step="1" class="form-control" id="price" required placeholder="e.g. 124999">
+                                </div>
+                                <div class="col-6">
+                                    <label for="deliveryFee" class="form-label small fw-semibold">Delivery Fee (PKR)</label>
+                                    <input type="number" min="0" step="1" class="form-control" id="deliveryFee" value="0">
+                                </div>
+                            </div>
+
+                            <div class="mb-3 p-2 px-3 rounded-3 bg-light-blue border border-primary-subtle d-flex justify-content-between align-items-center small">
+                                <span class="text-secondary fw-medium">Calculated Total Cost</span>
+                                <span id="totalCostPreview" class="fw-bold text-primary fs-6">Rs. 0</span>
+                            </div>
+
+                            <div class="row g-2 mb-3 align-items-end">
+                                <div class="col-7">
+                                    <label for="deliveryEstimate" class="form-label small fw-semibold">Delivery Estimate</label>
+                                    <input type="text" class="form-control" id="deliveryEstimate" value="2-4 business days">
+                                </div>
+                                <div class="col-5">
+                                    <div class="form-check form-switch pb-2">
+                                        <input class="form-check-input" type="checkbox" id="inStock" checked>
+                                        <label class="form-check-label small fw-semibold" for="inStock">In Stock</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="productUrl" class="form-label small fw-semibold">Store Product Link (URL) *</label>
+                                <input type="url" class="form-control" id="productUrl" required placeholder="https://priceoye.pk/...">
+                            </div>
+
+                            <div class="d-flex gap-2">
+                                <button type="submit" id="saveOfferBtn" class="btn btn-primary fw-semibold flex-grow-1">
+                                    <i class="bi bi-save me-1"></i> Save Verified Price
+                                </button>
+                                <button type="button" id="resetOfferBtn" class="btn btn-outline-secondary">Clear</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Saved Offers Table -->
+            <div class="col-lg-7">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h2 class="h5 fw-bold text-dark mb-0">
+                                <i class="bi bi-table text-primary me-2"></i>Saved Verified Offers
+                            </h2>
+                            <span id="savedCountBadge" class="badge bg-primary-subtle text-primary">0 saved</span>
+                        </div>
+
+                        <div class="table-responsive rounded-3 border">
+                            <table class="table table-hover align-middle mb-0 comparison-table">
+                                <thead class="table-primary-subtle">
+                                    <tr>
+                                        <th>Product</th>
+                                        <th>Store</th>
+                                        <th class="text-end">Total Cost</th>
+                                        <th class="text-center">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="savedOffersBody">
+                                    <tr>
+                                        <td colspan="4" class="text-center text-secondary py-4 small">Loading saved offers...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="small text-secondary mt-3 mb-0">
+                            <i class="bi bi-info-circle me-1 text-primary"></i>
+                            Every save also appends a snapshot to the local <code>price_history</code> table.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script src="{{ url_for('static', filename='js/manage.js') }}"></script>
+{% endblock %}

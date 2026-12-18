@@ -1,0 +1,483 @@
+{
+  "catalog_notice": "DEMO DATA ONLY — Prices, delivery charges, and availability below are simulated sample records for demonstration until authorized live store APIs are configured.",
+  "stores": [
+    {
+      "slug": "daraz",
+      "name": "Daraz.pk",
+      "website": "https://www.daraz.pk",
+      "badge_color": "#f85606",
+      "region": "Nationwide Pakistan"
+    },
+    {
+      "slug": "priceoye",
+      "name": "PriceOye.pk",
+      "website": "https://priceoye.pk",
+      "badge_color": "#0d6efd",
+      "region": "Nationwide Pakistan"
+    },
+    {
+      "slug": "telemart",
+      "name": "Telemart.pk",
+      "website": "https://www.telemart.pk",
+      "badge_color": "#1d4ed8",
+      "region": "Nationwide Pakistan"
+    },
+    {
+      "slug": "homeshopping",
+      "name": "HomeShopping.pk",
+      "website": "https://homeshopping.pk",
+      "badge_color": "#0284c7",
+      "region": "Karachi / Nationwide"
+    },
+    {
+      "slug": "shophive",
+      "name": "Shophive.com",
+      "website": "https://www.shophive.com",
+      "badge_color": "#0369a1",
+      "region": "Lahore / Nationwide"
+    }
+  ],
+  "products": [
+    {
+      "id": "samsung-galaxy-a55-5g",
+      "product_name": "Samsung Galaxy A55 5G (8GB / 256GB)",
+      "brand": "Samsung",
+      "model": "SM-A556E",
+      "category": "Smartphones",
+      "keywords": ["samsung", "galaxy", "a55", "smartphone", "phone", "mobile", "android"],
+      "specifications": {
+        "Display": "6.6-inch Super AMOLED, 120Hz",
+        "Processor": "Exynos 1480",
+        "RAM / Storage": "8GB RAM / 256GB",
+        "Camera": "50MP OIS Triple Camera",
+        "Battery": "5000 mAh, 25W Fast Charging"
+      },
+      "offers": {
+        "priceoye": {
+          "title": "Samsung Galaxy A55 5G 8GB/256GB (PTA Approved) [Demo]",
+          "price": 124999,
+          "delivery_fee": 0,
+          "delivery_estimate": "1-3 business days",
+          "in_stock": true,
+          "product_url": "https://priceoye.pk/mobiles/samsung"
+        },
+        "daraz": {
+          "title": "Samsung Galaxy A55 5G Official Flagship 256GB [Demo]",
+          "price": 127500,
+          "delivery_fee": 250,
+          "delivery_estimate": "2-4 business days",
+          "in_stock": true,
+          "product_url": "https://www.daraz.pk/catalog/?q=Samsung+Galaxy+A55+5G"
+        },
+        "telemart": {
+          "title": "Samsung Galaxy A55 5G 8GB 256GB Awesome Navy [Demo]",
+          "price": 126500,
+          "delivery_fee": 350,
+          "delivery_estimate": "2-5 business days",
+          "in_stock": true,
+          "product_url": "https://www.telemart.pk/search?q=Samsung+Galaxy+A55"
+        },
+        "homeshopping": {
+          "title": "Samsung Galaxy A55 5G 256GB Official Warranty [Demo]",
+          "price": 129000,
+          "delivery_fee": 300,
+          "delivery_estimate": "2-4 business days",
+          "in_stock": true,
+          "product_url": "https://homeshopping.pk/search.php?search_query=Galaxy+A55"
+        },
+        "shophive": {
+          "title": "Samsung Galaxy A55 5G (8GB, 256GB) [Demo]",
+          "price": 128499,
+          "delivery_fee": 400,
+          "delivery_estimate": "3-5 business days",
+          "in_stock": true,
+          "product_url": "https://www.shophive.com/catalogsearch/result/?q=Galaxy+A55"
+        }
+      }
+    },
+    {
+      "id": "apple-airpods-pro-2",
+      "product_name": "Apple AirPods Pro (2nd Generation, USB-C)",
+      "brand": "Apple",
+      "model": "MTJV3",
+      "category": "Audio & Earbuds",
+      "keywords": ["apple", "airpods", "earbuds", "earphones", "headphones", "audio", "wireless"],
+      "specifications": {
+        "Chip": "Apple H2 Headphone Chip",
+        "Noise Control": "Active Noise Cancellation & Adaptive Transparency",
+        "Case": "MagSafe Charging Case (USB-C)",
+        "Battery Life": "Up to 6 hrs listening (30 hrs with case)",
+        "Water Resistance": "IP54 Dust, Sweat & Water Resistant"
+      },
+      "offers": {
+        "telemart": {
+          "title": "Apple AirPods Pro 2nd Gen USB-C MagSafe [Demo]",
+          "price": 62500,
+          "delivery_fee": 250,
+          "delivery_estimate": "2-4 business days",
+          "in_stock": true,
+          "product_url": "https://www.telemart.pk/search?q=AirPods+Pro+2"
+        },
+        "priceoye": {
+          "title": "Apple AirPods Pro (2nd Generation) USB-C [Demo]",
+          "price": 63999,
+          "delivery_fee": 0,
+          "delivery_estimate": "1-3 business days",
+          "in_stock": true,
+          "product_url": "https://priceoye.pk/wireless-earbuds/apple"
+        },
+        "daraz": {
+          "title": "Apple AirPods Pro 2 Type-C Original Sealed [Demo]",
+          "price": 64900,
+          "delivery_fee": 200,
+          "delivery_estimate": "2-5 business days",
+          "in_stock": true,
+          "product_url": "https://www.daraz.pk/catalog/?q=Apple+AirPods+Pro+2"
+        },
+        "shophive": {
+          "title": "Apple AirPods Pro 2nd Gen USB-C [Demo]",
+          "price": 64500,
+          "delivery_fee": 350,
+          "delivery_estimate": "2-4 business days",
+          "in_stock": true,
+          "product_url": "https://www.shophive.com/catalogsearch/result/?q=AirPods+Pro+2"
+        },
+        "homeshopping": {
+          "title": "Apple AirPods Pro (2nd Gen) with USB-C Case [Demo]",
+          "price": 65999,
+          "delivery_fee": 300,
+          "delivery_estimate": "3-5 business days",
+          "in_stock": true,
+          "product_url": "https://homeshopping.pk/search.php?search_query=AirPods+Pro+2"
+        }
+      }
+    },
+    {
+      "id": "sony-wh-1000xm5",
+      "product_name": "Sony WH-1000XM5 Wireless Noise Canceling Headphones",
+      "brand": "Sony",
+      "model": "WH-1000XM5",
+      "category": "Audio & Headphones",
+      "keywords": ["sony", "wh1000xm5", "xm5", "headphones", "headset", "anc", "bluetooth"],
+      "specifications": {
+        "Drivers": "30mm Precision Carbon Fiber Drivers",
+        "ANC": "Multi-Microphone Auto NC Optimizer",
+        "Battery Life": "Up to 30 Hours with ANC",
+        "Connectivity": "Bluetooth 5.2 Multipoint",
+        "Charging": "USB-C PD Quick Charge (3 min = 3 hrs)"
+      },
+      "offers": {
+        "daraz": {
+          "title": "Sony WH-1000XM5 Wireless ANC Headphones [Demo]",
+          "price": 94500,
+          "delivery_fee": 300,
+          "delivery_estimate": "2-4 business days",
+          "in_stock": true,
+          "product_url": "https://www.daraz.pk/catalog/?q=Sony+WH-1000XM5"
+        },
+        "shophive": {
+          "title": "Sony WH-1000XM5 Over-Ear Noise Canceling [Demo]",
+          "price": 92999,
+          "delivery_fee": 400,
+          "delivery_estimate": "2-4 business days",
+          "in_stock": true,
+          "product_url": "https://www.shophive.com/catalogsearch/result/?q=WH-1000XM5"
+        },
+        "telemart": {
+          "title": "Sony WH-1000XM5 Bluetooth ANC Headset [Demo]",
+          "price": 95900,
+          "delivery_fee": 250,
+          "delivery_estimate": "3-5 business days",
+          "in_stock": true,
+          "product_url": "https://www.telemart.pk/search?q=Sony+WH-1000XM5"
+        },
+        "homeshopping": {
+          "title": "Sony WH-1000XM5 Black Official Box [Demo]",
+          "price": 96500,
+          "delivery_fee": 0,
+          "delivery_estimate": "2-4 business days",
+          "in_stock": true,
+          "product_url": "https://homeshopping.pk/search.php?search_query=WH-1000XM5"
+        }
+      }
+    },
+    {
+      "id": "hp-victus-15-laptop",
+      "product_name": "HP Victus 15 Gaming Laptop (Core i5 13th Gen / RTX 3050)",
+      "brand": "HP",
+      "model": "15-fa1093dx",
+      "category": "Laptops",
+      "keywords": ["hp", "victus", "laptop", "notebook", "gaming", "computer", "rtx"],
+      "specifications": {
+        "Processor": "Intel Core i5-13420H (13th Gen)",
+        "GPU": "NVIDIA GeForce RTX 3050 6GB",
+        "Memory / Storage": "16GB DDR4 / 512GB NVMe SSD",
+        "Display": "15.6-inch FHD IPS 144Hz",
+        "OS": "Windows 11 Home"
+      },
+      "offers": {
+        "shophive": {
+          "title": "HP Victus 15 i5-13420H 16GB 512GB RTX 3050 [Demo]",
+          "price": 234999,
+          "delivery_fee": 500,
+          "delivery_estimate": "2-4 business days",
+          "in_stock": true,
+          "product_url": "https://www.shophive.com/catalogsearch/result/?q=HP+Victus+15"
+        },
+        "telemart": {
+          "title": "HP Victus 15 Gaming Laptop 13th Gen RTX 3050 [Demo]",
+          "price": 238500,
+          "delivery_fee": 0,
+          "delivery_estimate": "3-5 business days",
+          "in_stock": true,
+          "product_url": "https://www.telemart.pk/search?q=HP+Victus+15"
+        },
+        "daraz": {
+          "title": "HP Victus 15-fa1093dx Core i5 RTX 3050 [Demo]",
+          "price": 241000,
+          "delivery_fee": 600,
+          "delivery_estimate": "3-6 business days",
+          "in_stock": true,
+          "product_url": "https://www.daraz.pk/catalog/?q=HP+Victus+15"
+        },
+        "homeshopping": {
+          "title": "HP Victus 15 FHD 144Hz Gaming Laptop [Demo]",
+          "price": 239900,
+          "delivery_fee": 500,
+          "delivery_estimate": "2-5 business days",
+          "in_stock": true,
+          "product_url": "https://homeshopping.pk/search.php?search_query=HP+Victus"
+        }
+      }
+    },
+    {
+      "id": "xiaomi-smart-band-9",
+      "product_name": "Xiaomi Smart Band 9 Fitness Tracker",
+      "brand": "Xiaomi",
+      "model": "M2345B1",
+      "category": "Smartwatches & Wearables",
+      "keywords": ["xiaomi", "mi", "band", "smartwatch", "watch", "fitness", "wearable"],
+      "specifications": {
+        "Display": "1.62-inch AMOLED, 1200 nits, 60Hz",
+        "Battery Life": "Up to 21 Days Typical Use",
+        "Water Resistance": "5ATM (50 meters)",
+        "Sensors": "Heart Rate, SpO2, Sleep & 150+ Sports Modes",
+        "Frame": "Aluminum Alloy Matte Finish"
+      },
+      "offers": {
+        "priceoye": {
+          "title": "Xiaomi Smart Band 9 Global Version [Demo]",
+          "price": 9499,
+          "delivery_fee": 0,
+          "delivery_estimate": "1-3 business days",
+          "in_stock": true,
+          "product_url": "https://priceoye.pk/smart-watches/xiaomi"
+        },
+        "daraz": {
+          "title": "Xiaomi Mi Smart Band 9 Official Store [Demo]",
+          "price": 9799,
+          "delivery_fee": 149,
+          "delivery_estimate": "2-4 business days",
+          "in_stock": true,
+          "product_url": "https://www.daraz.pk/catalog/?q=Xiaomi+Smart+Band+9"
+        },
+        "telemart": {
+          "title": "Xiaomi Smart Band 9 Midnight Black [Demo]",
+          "price": 9999,
+          "delivery_fee": 200,
+          "delivery_estimate": "2-4 business days",
+          "in_stock": true,
+          "product_url": "https://www.telemart.pk/search?q=Xiaomi+Smart+Band+9"
+        },
+        "homeshopping": {
+          "title": "Xiaomi Smart Band 9 AMOLED Fitness Band [Demo]",
+          "price": 10200,
+          "delivery_fee": 250,
+          "delivery_estimate": "2-5 business days",
+          "in_stock": true,
+          "product_url": "https://homeshopping.pk/search.php?search_query=Xiaomi+Band+9"
+        }
+      }
+    },
+    {
+      "id": "logitech-mx-master-3s",
+      "product_name": "Logitech MX Master 3S Wireless Performance Mouse",
+      "brand": "Logitech",
+      "model": "910-006556",
+      "category": "Computer Accessories",
+      "keywords": ["logitech", "mouse", "mx", "master", "wireless", "keyboard", "accessory"],
+      "specifications": {
+        "Sensor": "8000 DPI Darkfield Track-on-Glass",
+        "Clicks": "Quiet Clicks (90% noise reduction)",
+        "Scroll": "MagSpeed Electromagnetic Wheel",
+        "Connectivity": "Bluetooth Low Energy & Logi Bolt USB",
+        "Battery": "USB-C Rechargeable, up to 70 days"
+      },
+      "offers": {
+        "homeshopping": {
+          "title": "Logitech MX Master 3S Graphite Wireless Mouse [Demo]",
+          "price": 26900,
+          "delivery_fee": 250,
+          "delivery_estimate": "2-4 business days",
+          "in_stock": true,
+          "product_url": "https://homeshopping.pk/search.php?search_query=MX+Master+3S"
+        },
+        "shophive": {
+          "title": "Logitech MX Master 3S Performance Mouse [Demo]",
+          "price": 26499,
+          "delivery_fee": 300,
+          "delivery_estimate": "2-4 business days",
+          "in_stock": true,
+          "product_url": "https://www.shophive.com/catalogsearch/result/?q=MX+Master+3S"
+        },
+        "daraz": {
+          "title": "Logitech MX Master 3S Original Box Pack [Demo]",
+          "price": 27500,
+          "delivery_fee": 200,
+          "delivery_estimate": "2-5 business days",
+          "in_stock": true,
+          "product_url": "https://www.daraz.pk/catalog/?q=Logitech+MX+Master+3S"
+        },
+        "telemart": {
+          "title": "Logitech MX Master 3S Bluetooth Mouse [Demo]",
+          "price": 27999,
+          "delivery_fee": 250,
+          "delivery_estimate": "3-5 business days",
+          "in_stock": true,
+          "product_url": "https://www.telemart.pk/search?q=MX+Master+3S"
+        }
+      }
+    },
+    {
+      "id": "itel-a70-smartphone",
+      "product_name": "itel A70 Smartphone (4GB / 128GB)",
+      "brand": "itel",
+      "model": "A665L",
+      "category": "Smartphones",
+      "keywords": ["itel", "a70", "smartphone", "mobile", "phone", "budget phone", "android"],
+      "specifications": {
+        "Display": "6.6-inch HD+ IPS with Dynamic Bar",
+        "Processor": "Unisoc T603 Octa-Core",
+        "RAM / Storage": "4GB RAM (+8GB Extended) / 128GB",
+        "Camera": "13MP Dual AI Rear / 8MP Front",
+        "Battery": "5000 mAh, USB Type-C"
+      },
+      "offers": {
+        "priceoye": {
+          "title": "itel A70 4GB/128GB (PTA Approved) [Demo]",
+          "price": 21499,
+          "delivery_fee": 0,
+          "delivery_estimate": "1-3 business days",
+          "in_stock": true,
+          "product_url": "https://priceoye.pk/search?q=itel+A70"
+        },
+        "daraz": {
+          "title": "itel A70 128GB Official Warranty [Demo]",
+          "price": 21999,
+          "delivery_fee": 199,
+          "delivery_estimate": "2-4 business days",
+          "in_stock": true,
+          "product_url": "https://www.daraz.pk/catalog/?q=itel+A70"
+        },
+        "telemart": {
+          "title": "itel A70 4GB 128GB Starlish Black [Demo]",
+          "price": 22250,
+          "delivery_fee": 250,
+          "delivery_estimate": "2-5 business days",
+          "in_stock": true,
+          "product_url": "https://www.telemart.pk/search?q=itel+A70"
+        },
+        "homeshopping": {
+          "title": "itel A70 Dual SIM 128GB [Demo]",
+          "price": 22800,
+          "delivery_fee": 250,
+          "delivery_estimate": "3-5 business days",
+          "in_stock": true,
+          "product_url": "https://homeshopping.pk/search.php?search_query=itel+A70"
+        }
+      }
+    },
+    {
+      "id": "generic-tws-earbuds-unbranded",
+      "product_name": "Wireless TWS Bluetooth Earbuds (Unbranded / Generic)",
+      "brand": "Unbranded / Generic",
+      "model": "Generic",
+      "category": "Electronics & Audio",
+      "keywords": ["unbranded", "generic", "tws", "earbuds", "bluetooth", "earphones", "electronics", "wireless"],
+      "specifications": {
+        "Type": "In-Ear True Wireless Stereo (TWS)",
+        "Connectivity": "Bluetooth 5.3",
+        "Charging Case": "USB-C / Digital LED Battery Display",
+        "Compatibility": "Android, iOS & Laptops",
+        "Origin": "Non-Branded / Generic"
+      },
+      "offers": {
+        "daraz": {
+          "title": "M10/TWS Wireless Bluetooth Earbuds Digital Case [Demo]",
+          "price": 1299,
+          "delivery_fee": 149,
+          "delivery_estimate": "2-4 business days",
+          "in_stock": true,
+          "product_url": "https://www.daraz.pk/catalog/?q=TWS+Bluetooth+Earbuds"
+        },
+        "priceoye": {
+          "title": "Generic Wireless Earbuds with Charging Case [Demo]",
+          "price": 1450,
+          "delivery_fee": 0,
+          "delivery_estimate": "2-4 business days",
+          "in_stock": true,
+          "product_url": "https://priceoye.pk/search?q=TWS+Earbuds"
+        },
+        "telemart": {
+          "title": "True Wireless Bluetooth 5.3 Earbuds [Demo]",
+          "price": 1599,
+          "delivery_fee": 200,
+          "delivery_estimate": "3-5 business days",
+          "in_stock": true,
+          "product_url": "https://www.telemart.pk/search?q=Wireless+Earbuds"
+        }
+      }
+    },
+    {
+      "id": "generic-rc-stunt-car-toy",
+      "product_name": "RC Stunt Car Toy with LED Lights (Unbranded / Generic)",
+      "brand": "Unbranded / Generic",
+      "model": "Generic",
+      "category": "Toys & Games",
+      "keywords": ["toy", "toys", "rc", "car", "remote control", "stunt", "kids", "unbranded", "generic"],
+      "specifications": {
+        "Type": "Remote Control 360° Flip Stunt Car",
+        "Features": "LED Lights, Rechargeable Battery",
+        "Material": "ABS Plastic Body",
+        "Recommended Age": "3+ Years",
+        "Origin": "Non-Branded / Generic"
+      },
+      "offers": {
+        "daraz": {
+          "title": "Rechargeable RC Stunt Car Toy 360 Rotation LED [Demo]",
+          "price": 2499,
+          "delivery_fee": 199,
+          "delivery_estimate": "2-5 business days",
+          "in_stock": true,
+          "product_url": "https://www.daraz.pk/catalog/?q=RC+Stunt+Car+Toy"
+        },
+        "homeshopping": {
+          "title": "Remote Control Stunt Car with Lights [Demo]",
+          "price": 2750,
+          "delivery_fee": 250,
+          "delivery_estimate": "3-5 business days",
+          "in_stock": true,
+          "product_url": "https://homeshopping.pk/search.php?search_query=RC+Stunt+Car"
+        },
+        "telemart": {
+          "title": "Kids RC Stunt Toy Car USB Rechargeable [Demo]",
+          "price": 2899,
+          "delivery_fee": 250,
+          "delivery_estimate": "3-6 business days",
+          "in_stock": true,
+          "product_url": "https://www.telemart.pk/search?q=RC+Stunt+Car"
+        }
+      }
+    }
+  ]
+}
